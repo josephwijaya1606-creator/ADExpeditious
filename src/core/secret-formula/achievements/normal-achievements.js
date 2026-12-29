@@ -76,16 +76,16 @@ export const normalAchievements = [
   {
     id: 23,
     name: "The 9th Dimension is a lie",
-    get description() { return `Have exactly ${formatInt(99)} 8th Antimatter Dimensions.`; },
-    checkRequirement: () => AntimatterDimension(8).amount.eq(99),
-    get reward() { return `8th Antimatter Dimensions are ${formatPercents(0.1)} stronger.`; },
-    effect: 1.1
+    get description() { return `Have exactly ${formatInt(0)} 8th Antimatter Dimensions.`; },
+    checkRequirement: () => AntimatterDimension(8).amount.eq(0),
+    get reward() { return `8th Antimatter Dimensions are ${formatPercents(1e5)} stronger.`; },
+    effect: 1e5
   },
   {
     id: 24,
     name: "Antimatter Apocalypse",
-    get description() { return `Get over ${format(DC.E80)} antimatter.`; },
-    checkRequirement: () => Currency.antimatter.exponent >= 80,
+    get description() { return `Get over ${format(DC.E30)} antimatter.`; },
+    checkRequirement: () => Currency.antimatter.exponent >= 30,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
   },
   {
@@ -183,8 +183,8 @@ export const normalAchievements = [
   {
     id: 37,
     name: "That's FAST!",
-    get description() { return `Infinity in under ${formatInt(2)} hours.`; },
-    checkRequirement: () => Time.thisInfinityRealTime.totalHours <= 2,
+    get description() { return `Infinity in under ${formatInt(10)} hours.`; },
+    checkRequirement: () => Time.thisInfinityRealTime.totalHours <= 10,
     checkEvent: GAME_EVENT.BIG_CRUNCH_BEFORE,
     get reward() { return `Start with ${formatInt(5000)} antimatter.`; },
     effect: 5000
@@ -202,8 +202,8 @@ export const normalAchievements = [
   {
     id: 41,
     name: "No DLC required",
-    get description() { return `Buy ${formatInt(16)} Infinity Upgrades.`; },
-    checkRequirement: () => player.infinityUpgrades.size >= 16,
+    get description() { return `Buy ${formatInt(12)} Infinity Upgrades.`; },
+    checkRequirement: () => player.infinityUpgrades.size >= 12,
     checkEvent: [
       GAME_EVENT.INFINITY_UPGRADE_BOUGHT,
       GAME_EVENT.REALITY_RESET_AFTER,
